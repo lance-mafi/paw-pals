@@ -1,28 +1,72 @@
 import { useState } from 'react'
-import { getGreeting } from '../apiClient.ts'
-import { useQuery } from '@tanstack/react-query'
 
+type DogSize = 'Small' | 'Medium' | 'Large'
 const App = () => {
-  const [count, setCount] = useState(0)
+  const [ ownerName, setOwnerName ] = useState('')
+  const [dogName,setDogName]=useState('')
+  const [dogSize, setDogSize] = useState<DogSize>('Small')
+  
+  const handleFindMeetup = () => {
+    if (ownerName.trim() === '') {
+    console.log('Owner name is required')
+    return
+    }
 
-  const {
-    data: greeting,
-    isError,
-    isPending,
-  } = useQuery({ queryKey: ['greeting', count], queryFn: getGreeting })
+    if (dogName.trim() === '') {
+    console.log('Dog name is required')
+    return
+    }
 
-  if (isPending) return <p>Loading...</p>
+    const registration = {
+      ownerName: ownerName.trim(),
+      dogName: dogName.trim(),
+      dogSize,
+    }
+
+    const propertyToRead = 'dogSize'
+    console.log(registration[propertyToRead])
+    
+    console.log(registration.dogName)
+
+    console.log(registration)
+  }
 
   return (
     <>
-      {count}
-      <h1 className="text-3xl font-bold underline">{greeting}</h1>
-      {isError && (
-        <p style={{ color: 'red' }}>
-          There was an error retrieving the greeting.
-        </p>
-      )}
-      <button onClick={() => setCount(count + 1)}>Click</button>
+      <h1 className="text-3xl font-bold">Paw Pals 🐾</h1>
+      <p>Every dog deserves a pal!</p>
+
+      <label htmlFor="ownerName">Owner Name</label>
+       <input
+        id="ownerName"
+        type="text"
+        value={ownerName}
+        onChange={(event) => setOwnerName(event.target.value)}
+        placeholder="Enter your name"
+       />
+
+       <label htmlFor="dogName">Dog Name</label>
+        <input
+         id="dogName"
+         type="text"
+         value={dogName}
+         onChange={(event) => setDogName(event.target.value)}
+         placeholder="Enter your dog's name"
+       />
+
+       <label htmlFor="dogSize">Dog Size</label>
+
+       <select
+         id="dogSize"
+         value={dogSize}
+         onChange={(event) => setDogSize(event.target.value as DogSize)}
+       >
+         <option value="Small">Small</option>
+         <option value="Medium">Medium</option>
+         <option value="Large">Large</option>
+       </select>
+
+       <button onClick={handleFindMeetup}>Find My Meetup</button>
     </>
   )
 }
