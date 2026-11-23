@@ -14,6 +14,13 @@ server.get('/api/v1/greeting', (req, res) => {
 server.use(express.json())
 server.use(cors('*' as CorsOptions))
 
+server.post('/api/v1/registrations', (req, res) => {
+  const registration = req.body
+
+  console.log(registration.dogName)
+  res.json({ message: 'Registration received' })
+})
+
 if (process.env.NODE_ENV === 'production') {
   server.use(express.static(Path.resolve('public')))
   server.use('/assets', express.static(Path.resolve('./dist/assets')))
